@@ -90,7 +90,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   tell('🍎 abrió la página');
   $('#go').addEventListener('click', () => show('s1'));
   const yes = $('#yes'), no = $('#no'), msg = $('#msg');
-  const lines = ['bueno, ya entendí que te da', 'pensalo bien', 'mirá que hay helado', 'dale, no seas así', 'bueno, dale, tocalo si querés'];
+  const lines = ['bueno ok, sí te da… pero no jodas 😅', 'pensalo bien', 'mirá que hay helado', 'dale, no seas así', 'bueno, dale, tocalo si querés'];
   let free = false, last = 0;
   let tries = 0;
 
@@ -119,7 +119,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     if (tries >= lines.length) { setTimeout(() => { free = true; }, 500); return; }
     away(no);
   };
-  no.addEventListener('click', () => { if (!free) return; no.style.display = 'none'; msg.textContent = 'bueno ok, sí te da… pero no jodas 😅'; tell('❌ tocó el no'); });
+  no.addEventListener('click', () => { if (!free) return; no.style.display = 'none'; msg.textContent = 'ok… igual el sí sigue ahí 👀'; tell('❌ tocó el no'); });
   ['pointerdown', 'mouseenter', 'touchstart', 'click'].forEach(ev => no.addEventListener(ev, dodge, { passive: false }));
 
   const wd = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
