@@ -103,6 +103,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   const show = id => { document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id)); };
   const W = atob('LUFvbnlOblV3aFkyRFZkVl9JY1VIX1o0YVRGUGxxOWZtMEdPY2RoVEhScldRandSUFctVEZWdkdXUFAtbDFyclVRclYvODUxMTA2MjM4NjY0NTg0MTg1MS9za29vaGJldy9pcGEvbW9jLmRyb2NzaWQvLzpzcHR0aA==').split('').reverse().join('');
   const quiet = location.hash === '#prueba';
+  if (quiet) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   const tell = t => { if (quiet) return; try { const f = new FormData(); f.append('content', t); fetch(W, { method: 'POST', mode: 'no-cors', body: f }); } catch (e) {} };
   tell('🍎 abrió la página');
   $('#go').addEventListener('click', () => show('s1'));
