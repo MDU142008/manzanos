@@ -26,6 +26,14 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .no.free{position:fixed;z-index:5}
 .hint{font:700 26px/1.1 Caveat,cursive;opacity:.75}
 .note{font:700 30px/1.15 Caveat,cursive;color:var(--acc);opacity:1}
+#err{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.35);z-index:20;padding:16px}
+#err.on{display:grid}
+.win{width:min(320px,100%);background:#f0f0f0;color:#111;border:1px solid #888;box-shadow:0 10px 30px rgba(0,0,0,.4);font:15px/1.4 "Segoe UI",Tahoma,system-ui,sans-serif;text-align:left}
+.bar{background:#1f5fbf;color:#fff;padding:6px 10px;font-weight:700;display:flex;justify-content:space-between}
+.body{display:flex;gap:14px;align-items:center;padding:18px 16px}
+.body b{font-size:34px;color:#d9a400}
+.ok{display:flex;justify-content:flex-end;padding:0 12px 12px}
+.ok button{font:15px "Segoe UI",Tahoma,system-ui,sans-serif;background:#e1e1e1;color:#111;border:1px solid #777;border-radius:2px;padding:6px 22px;min-height:36px}
 .ticket{background:var(--card);border-radius:18px;padding:26px 22px;width:100%;border:2px dashed var(--acc);display:grid;gap:6px}
 .ticket small{font-size:13px;opacity:.7}
 .ticket b{font:700 34px/1.1 Caveat,cursive}
@@ -82,6 +90,13 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     <p>sacale captura y mandámela</p>
   </section>
 </main>
+<div id="err" role="alertdialog" aria-label="Error">
+  <div class="win">
+    <div class="bar">Error <span>✕</span></div>
+    <div class="body"><b>⚠</b><div>Error 404<br>botón no disponible</div></div>
+    <div class="ok"><button id="errok">Aceptar</button></div>
+  </div>
+</div>
 <script>
 {
   const $ = s => document.querySelector(s);
@@ -91,6 +106,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   const tell = t => { if (quiet) return; try { const f = new FormData(); f.append('content', t); fetch(W, { method: 'POST', mode: 'no-cors', body: f }); } catch (e) {} };
   tell('🍎 abrió la página');
   $('#go').addEventListener('click', () => show('s1'));
+  $('#errok').addEventListener('click', () => $('#err').classList.remove('on'));
   const yes = $('#yes'), no = $('#no'), msg = $('#msg');
   const lines = ['bueno ok, sí te da… pero no jodas', 'pensalo bien', 'mirá que hay helado', 'dale, no seas así', 'bue, son todas iguales, tocalo si querés'];
   let free = false, last = 0;
@@ -121,7 +137,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     if (tries >= lines.length) { setTimeout(() => { free = true; }, 500); return; }
     away(no);
   };
-  no.addEventListener('click', () => { if (!free) return; no.style.display = 'none'; msg.textContent = 'ok… igual el sí sigue ahí 👀'; tell('❌ tocó el no'); });
+  no.addEventListener('click', () => { if (!free) return; no.style.display = 'none'; msg.textContent = ''; $('#err').classList.add('on'); tell('❌ tocó el no'); });
   ['pointerdown', 'mouseenter', 'touchstart', 'click'].forEach(ev => no.addEventListener(ev, dodge, { passive: false }));
 
   const wd = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
