@@ -23,7 +23,7 @@ button{font:800 18px Nunito,system-ui,sans-serif;border:0;border-radius:999px;pa
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .yes{background:var(--acc);color:#fff}
 .no{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-.no.free{position:fixed;z-index:5}
+.no.free{position:fixed;z-index:5;background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .hint{font:700 26px/1.1 Caveat,cursive;opacity:.75}
 .note{font:700 30px/1.15 Caveat,cursive;color:var(--acc);opacity:1}
 #err{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.35);z-index:20;padding:16px}
@@ -115,13 +115,17 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
   const away = (btn) => {
     const r = btn.getBoundingClientRect();
-    const y = yes.getBoundingClientRect();
-    let x, t, k = 0;
-    do {
+    const sec = btn.closest('section');
+    const busy = [...sec.querySelectorAll('.ice, h1, p, .yes, #msg')].filter(n => n.offsetParent).map(n => n.getBoundingClientRect());
+    const hits = (x, t) => busy.some(b => x < b.right + 12 && x + r.width > b.left - 12 && t < b.bottom + 12 && t + r.height > b.top - 12);
+    const near = (x, t) => Math.abs(x - r.left) < 40 && Math.abs(t - r.top) < 40;
+    let x, t, ok = false;
+    for (let k = 0; k < 80 && !ok; k++) {
       x = 12 + Math.random() * (innerWidth - r.width - 24);
       t = 12 + Math.random() * (innerHeight - r.height - 24);
-      k++;
-    } while (k < 20 && x < y.right + 10 && x + r.width > y.left - 10 && t < y.bottom + 10 && t + r.height > y.top - 10);
+      ok = !hits(x, t) && !near(x, t);
+    }
+    if (!ok) { x = 16; t = innerHeight - r.height - 24; }
     btn.classList.add('free');
     btn.style.left = x + 'px';
     btn.style.top = t + 'px';
