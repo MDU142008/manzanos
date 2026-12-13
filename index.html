@@ -24,6 +24,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .yes{background:var(--acc);color:#fff}
 .no{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .no.free{position:fixed;z-index:5}
+.hint{font:700 26px/1.1 Caveat,cursive;opacity:.75}
 .ticket{background:var(--card);border-radius:18px;padding:26px 22px;width:100%;border:2px dashed var(--acc);display:grid;gap:6px}
 .ticket small{font-size:13px;opacity:.7}
 .ticket b{font:700 34px/1.1 Caveat,cursive}
@@ -53,6 +54,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
       <button class="yes" id="yes">sí</button>
       <button class="no" id="no">no</button>
     </div>
+    <p class="hint">no te da poner que no</p>
   </section>
 
   <section id="s4">
@@ -95,7 +97,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   tell('🍎 abrió la página');
   $('#go').addEventListener('click', () => show('s1'));
   const yes = $('#yes'), no = $('#no'), msg = $('#msg');
-  const lines = ['no te da poner que no', '¿segura?', 'pensalo bien', 'mirá que hay helado', 'dale, no seas así', 'bueno, dale, tocalo si querés'];
+  const lines = ['bueno, ya entendí que te da', 'pensalo bien', 'mirá que hay helado', 'dale, no seas así', 'bueno, dale, tocalo si querés'];
   let free = false, last = 0;
   let tries = 0;
 
