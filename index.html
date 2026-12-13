@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>para Lola 🍎</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd3dc,#2a1418);--ink:light-dark(#2a1418,#ffe2e8);--acc:#e3344f;--card:light-dark(#fff7f0,#3a1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+main{min-height:100%;display:grid;place-items:center;padding:24px 16px;text-align:center}
+section{display:none;width:min(420px,100%);flex-direction:column;align-items:center;gap:18px}
+section.on{display:flex}
+.ice{font-size:min(36vw,150px);line-height:1;filter:drop-shadow(0 10px 14px rgba(42,20,24,.18))}
+h1{font:700 clamp(44px,13vw,64px)/1.05 Caveat,cursive;margin:0}
+p{margin:0;font-size:16px;opacity:.85}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:70px}
+button{font:800 18px Nunito,system-ui,sans-serif;border:0;border-radius:999px;padding:14px 30px;min-height:52px;cursor:pointer;transition:transform .2s,left .25s,top .25s}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.yes{background:var(--acc);color:#fff}
+.no{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.no.free{position:fixed;z-index:5}
+.ticket{background:var(--card);border-radius:18px;padding:26px 22px;width:100%;border:2px dashed var(--acc);display:grid;gap:6px}
+.ticket small{font-size:13px;opacity:.7}
+.ticket b{font:700 34px/1.1 Caveat,cursive}
+.ticket .day{font:800 26px Nunito,sans-serif;color:var(--acc)}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.cal button{padding:8px 4px;min-height:56px;border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;line-height:1.2}
+.cal button span{display:block;font-size:12px;font-weight:500;opacity:.7}
+.cf{position:fixed;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){button{transition:none}.cf{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="s0" class="on">
+    <div class="ice" aria-hidden="true">🍎</div>
+    <h1>hola Lola</h1>
+    <p>tengo una pregunta</p>
+    <div class="row"><button class="yes" id="go">a ver</button></div>
+  </section>
+
+  <section id="s1">
+    <div class="ice" aria-hidden="true">🍨</div>
+    <h1>che, ¿salimos?</h1>
+    <p id="msg">helado y después unos mates</p>
+    <div class="row">
+      <button class="yes" id="yes">sí</button>
+      <button class="no" id="no">no</button>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h1>bien ahí</h1>
+    <p>¿qué día?</p>
+    <div class="row" id="quick"></div>
+    <button class="no" id="other">otro día</button>
+  </section>
+
+  <section id="s2b">
+    <h1>elegí vos</h1>
+    <p>tocá el día que puedas</p>
+    <div class="cal" id="cal"></div>
+  </section>
+
+  <section id="s3">
+    <div class="ticket">
+      <small>válido por 1 salida · 0 devoluciones</small>
+      <b>helado + mates</b>
+      <span class="day" id="day"></span>
+      <span>te paso a buscar</span>
+    </div>
+    <p>sacale captura y mandámela</p>
+  </section>
+</main>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const show = id => { document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id)); };
+  $('#go').addEventListener('click', () => show('s1'));
+  const yes = $('#yes'), no = $('#no'), msg = $('#msg');
+  const lines = ['¿segura?', 'pensalo bien', 'mirá que hay helado', 'dale, no seas así', 'bueno, ya no hay opción'];
+  let tries = 0;
+
+  const away = (btn) => {
+    const r = btn.getBoundingClientRect();
+    const y = yes.getBoundingClientRect();
+    let x, t, k = 0;
+    do {
+      x = 12 + Math.random() * (innerWidth - r.width - 24);
+      t = 12 + Math.random() * (innerHeight - r.height - 24);
+      k++;
+    } while (k < 20 && x < y.right + 10 && x + r.width > y.left - 10 && t < y.bottom + 10 && t + r.height > y.top - 10);
+    btn.classList.add('free');
+    btn.style.left = x + 'px';
+    btn.style.top = t + 'px';
+  };
+
+  const dodge = e => {
+    e.preventDefault();
+    if (tries < lines.length) { msg.textContent = lines[tries]; tries++; }
+    yes.style.transform = 'scale(' + (1 + tries * 0.12) + ')';
+    if (tries >= lines.length) { no.style.display = 'none'; return; }
+    away(no);
+  };
+  ['pointerdown', 'mouseenter', 'touchstart', 'click'].forEach(ev => no.addEventListener(ev, dodge, { passive: false }));
+
+  const wd = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const mo = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const label = d => wd[d.getDay()] + ' ' + d.getDate() + ' de ' + mo[d.getMonth()];
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const days = [];
+  for (let i = 1; i <= 21; i++) { const d = new Date(today); d.setDate(today.getDate() + i); days.push(d); }
+
+  const nextOf = n => days.find(d => d.getDay() === n);
+  const quick = [nextOf(1), nextOf(2)];
+  $('#quick').innerHTML = quick.map((d, i) => '<button class="yes" data-i="' + i + '">' + wd[d.getDay()] + ' ' + d.getDate() + '</button>').join('');
+  $('#quick').querySelectorAll('button').forEach(b => b.addEventListener('click', () => pick(quick[+b.dataset.i])));
+
+  $('#cal').innerHTML = days.map((d, i) => '<button data-i="' + i + '"><span>' + wd[d.getDay()].slice(0, 3) + '</span>' + d.getDate() + '</button>').join('');
+  $('#cal').querySelectorAll('button').forEach(b => b.addEventListener('click', () => pick(days[+b.dataset.i])));
+  $('#other').addEventListener('click', () => show('s2b'));
+
+  yes.addEventListener('click', () => { no.style.display = 'none'; show('s2'); });
+
+  const confetti = () => {
+    const cols = ['#e3344f', '#ff8fa6', '#d99a52', '#6b3a2a', '#fff3e4'];
+    for (let i = 0; i < 60; i++) {
+      const d = document.createElement('i');
+      d.className = 'cf';
+      d.style.left = Math.random() * 100 + 'vw';
+      d.style.background = cols[i % cols.length];
+      d.style.animationDuration = 1.8 + Math.random() * 1.8 + 's';
+      d.style.animationDelay = Math.random() * 0.5 + 's';
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 4500);
+    }
+  };
+
+  function pick(d) {
+    $('#day').textContent = label(d) + ', a la tarde';
+    show('s3');
+    confetti();
+  }
+}
+</script>
+</body>
+</html>
