@@ -55,6 +55,13 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     </div>
   </section>
 
+  <section id="s4">
+    <div class="ice" aria-hidden="true">😔</div>
+    <h1>bueno ok</h1>
+    <p>te dio… pero no jodas</p>
+    <div class="row"><button class="yes" id="joke">ah no, era joda</button></div>
+  </section>
+
   <section id="s2">
     <h1>bien ahí</h1>
     <p>¿qué día?</p>
@@ -88,7 +95,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   tell('🍎 abrió la página');
   $('#go').addEventListener('click', () => show('s1'));
   const yes = $('#yes'), no = $('#no'), msg = $('#msg');
-  const lines = ['¿segura?', 'pensalo bien', 'mirá que hay helado', 'dale, no seas así', 'bueno, ya no hay opción'];
+  const lines = ['no te da poner que no', '¿segura?', 'pensalo bien', 'mirá que hay helado', 'bueno, dale, tocalo si querés'];
+  let free = false, last = 0;
   let tries = 0;
 
   const away = (btn) => {
@@ -106,12 +114,18 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   };
 
   const dodge = e => {
+    if (free) return;
     e.preventDefault();
-    if (tries < lines.length) { msg.textContent = lines[tries]; tries++; }
+    const now = Date.now();
+    if (now - last < 350) return;
+    last = now;
+    msg.textContent = lines[tries]; tries++;
     yes.style.transform = 'scale(' + (1 + tries * 0.12) + ')';
-    if (tries >= lines.length) { no.style.display = 'none'; return; }
+    if (tries >= lines.length) { setTimeout(() => { free = true; }, 500); return; }
     away(no);
   };
+  no.addEventListener('click', () => { if (!free) return; no.style.display = 'none'; show('s4'); tell('❌ dijo que no'); });
+  $('#joke').addEventListener('click', () => { show('s2'); tell('✅ era joda, dijo que sí'); });
   ['pointerdown', 'mouseenter', 'touchstart', 'click'].forEach(ev => no.addEventListener(ev, dodge, { passive: false }));
 
   const wd = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
