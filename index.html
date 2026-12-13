@@ -49,19 +49,11 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   <section id="s1">
     <div class="ice" aria-hidden="true">🍨</div>
     <h1>che, ¿salimos?</h1>
-    <p id="msg">helado y después unos mates</p>
+    <p id="msg">no te da poner que no</p>
     <div class="row">
       <button class="yes" id="yes">sí</button>
       <button class="no" id="no">no</button>
     </div>
-    <p class="hint">no te da poner que no</p>
-  </section>
-
-  <section id="s4">
-    <div class="ice" aria-hidden="true">😔</div>
-    <h1>bueno ok</h1>
-    <p>te dio… pero no jodas</p>
-    <div class="row"><button class="yes" id="joke">ah no, era joda</button></div>
   </section>
 
   <section id="s2">
@@ -126,8 +118,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     if (tries >= lines.length) { setTimeout(() => { free = true; }, 500); return; }
     away(no);
   };
-  no.addEventListener('click', () => { if (!free) return; no.style.display = 'none'; show('s4'); tell('❌ dijo que no'); });
-  $('#joke').addEventListener('click', () => { show('s2'); tell('✅ era joda, dijo que sí'); });
+  no.addEventListener('click', () => { if (!free) return; no.style.display = 'none'; msg.textContent = 'bueno ok, sí te da… pero no jodas 😅'; tell('❌ tocó el no'); });
   ['pointerdown', 'mouseenter', 'touchstart', 'click'].forEach(ev => no.addEventListener(ev, dodge, { passive: false }));
 
   const wd = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
