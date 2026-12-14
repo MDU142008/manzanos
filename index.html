@@ -56,9 +56,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   </section>
 
   <section id="s1">
-    <div class="ice" aria-hidden="true">🍨</div>
+    <div class="ice" aria-hidden="true">🧉</div>
     <h1>che, ¿salimos?</h1>
-    <p>helado y después unos mates</p>
+    <p>merienda y después unos mates</p>
     <div class="row">
       <button class="yes" id="yes">sí</button>
       <button class="no" id="no">no</button>
@@ -82,7 +82,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   <section id="s3">
     <div class="ticket">
       <small>válido por 1 salida · 0 devoluciones</small>
-      <b>helado + mates</b>
+      <b>merienda + mates</b>
       <span class="day" id="day"></span>
       <span>te paso a buscar</span>
     </div>
@@ -109,7 +109,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   $('#go').addEventListener('click', () => show('s1'));
   $('#errok').addEventListener('click', () => $('#err').classList.remove('on'));
   const yes = $('#yes'), no = $('#no'), msg = $('#msg');
-  const lines = ['bueno ok, sí te da… pero no jodas', 'pensalo bien', 'mirá que hay helado', 'dale, no seas así', 'bue, son todas iguales, tocalo si querés'];
+  const lines = ['bueno ok, sí te da… pero no jodas', 'pensalo bien', 'mirá que hay mate', 'dale, no seas así', 'bue, son todas iguales, tocalo si querés'];
   let free = false, last = 0;
   let tries = 0;
 
